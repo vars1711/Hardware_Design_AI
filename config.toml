@@ -1,0 +1,10 @@
+[theme]
+base = "dark"
+primaryColor = "#7B3FC4"            # dark purple (accent)
+backgroundColor = "#07070D"         # black
+secondaryBackgroundColor = "#0E1233" # midnight blue
+textColor = "#C0C0C0"               # silver
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
