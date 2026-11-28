@@ -63,6 +63,11 @@ if not shared_key:
     st.sidebar.caption("With a key, the chat understands free-form requests. "
                        "Without one, it uses basic keyword mode.")
 
+with st.sidebar.expander("How to use"):
+    st.markdown("1. Type the circuit you want, like *half adder* or *4-to-1 mux*.\n"
+                "2. Use the tabs: **Diagram**, **Truth table**, **Verilog**, **Waveform**.\n"
+                "3. To run the real simulation, open **Simulate online** and follow the steps.")
+
 if "state" not in st.session_state:
     st.session_state.llm_msgs = []
     st.session_state.state = {}
@@ -111,12 +116,21 @@ def show_circuit(c):
         else:
             st.success(f"All {total} test cases passed")
     with tabs[6]:
-        st.markdown("**Run the real simulation on EDA Playground (free):**\n"
-                    "1. Open EDA Playground and choose *Testbench + Design: SystemVerilog/Verilog*, "
-                    "simulator *Icarus Verilog*.\n"
-                    "2. Paste the **design** into `design.sv` and the **testbench** into `testbench.sv`.\n"
-                    "3. Tick **Open EPWave after run** and click **Run**. The log shows PASS/FAIL "
-                    "and the waveform opens in a new window.")
+        st.markdown(
+            "**Run the real simulation on EDA Playground (free):**\n"
+            "1. Click **Open EDA Playground** below.\n"
+            "2. On the left, choose the language *SystemVerilog/Verilog* and the simulator "
+            "*Icarus Verilog*, then tick **Open EPWave after run**.\n"
+            "3. Copy the **design** code below into the left code box (`design.sv`) and the "
+            "**testbench** into the right box (`testbench.sv`). Replace anything already there.\n"
+            "4. Click **Run**.\n"
+            "5. Look at the **Log** at the bottom. `PASS: all tests passed` means your circuit works. "
+            "If you see `FAIL` or an error, copy the message and send it to the developer.\n"
+            "6. The **EPWave** window opens with an empty timeline. This is normal. "
+            "Click **Get Signals**, open `tb`, select the signals (`a`, `b`, `y` and so on) "
+            "and add them to see the waves. Use **Radix** to switch between binary and decimal.\n\n"
+            "Tips: the timeline length is the number of input combinations x 10 ns. "
+            "If EPWave doesn't appear, allow pop-ups for the site.")
         st.link_button("Open EDA Playground", "https://www.edaplayground.com/")
         st.caption("design.sv"); st.code(code, language="verilog")
         st.caption("testbench.sv"); st.code(tb, language="verilog")
