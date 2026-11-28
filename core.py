@@ -361,7 +361,7 @@ def to_verilog(c):
     nl, W = c["nl"], c["out_w"]
     wires = sorted({w for cell in nl.cells for w in cell[1]})
     kinds = {cell[0] for cell in nl.cells}
-    L = [f"// {c['title']} - generated automatically"]
+    L = [f"// {c['title']} - generated automatically", "`timescale 1ns/1ps"]
     if "HA" in kinds:
         L.append(HA_V)
     if "FA" in kinds:
